@@ -1,15 +1,17 @@
-import React from 'react'
+import React from "react";
 
-import { Outlet } from 'react-router-dom'
-import Footer from './Footer.jsx'
-import Navbar from './Navbar.jsx'
-
-
+import { Outlet } from "react-router-dom";
+import Footer from "./Footer.jsx";
+import Navbar from "./Navbar.jsx";
 
 export default function Layout() {
-  return <>
-  <Navbar/>
-  <Outlet/>     
-  <Footer/>
-  </>
+  return (
+    <>
+      <Navbar />
+      <main className="bg-[#0a0a0a]">
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  );
 }
