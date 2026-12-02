@@ -6,13 +6,21 @@ import BlogHero from "../components/BlogHero.jsx";
 import Pagination from "../components/Pagination.jsx";
 import { CiGrid41 } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
+
+import { useSearchParams } from "react-router-dom";
 import { FiX } from "react-icons/fi";
 import { TfiFaceSad } from "react-icons/tfi";
 import { RiLoopLeftFill } from "react-icons/ri";
 
 export default function Blog() {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const category = searchParams.get("category") ?? "all";
+
+  const setCategory = (value) => {
+    setSearchParams(value === "all" ? {} : { category: value });
+  };
 
   const [view, setView] = useState("grid");
 
