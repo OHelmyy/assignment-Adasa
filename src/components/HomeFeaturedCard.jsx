@@ -1,8 +1,10 @@
 import React from "react";
 
 import { Link } from "react-router-dom";
+import { FiClock, FiArrowLeft } from "react-icons/fi";
+import { FaStar } from "react-icons/fa";
 
-export default function FeaturedCard({ post }) {
+export default function HomeFeaturedCard({ post }) {
   const date = new Date(post.date).toLocaleDateString("ar-EG", {
     day: "numeric",
     month: "long",
@@ -20,12 +22,11 @@ export default function FeaturedCard({ post }) {
           alt={post.title}
           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 "
         />
+
         <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        {post.featured && (
-          <span className="absolute start-4 top-4 rounded-full bg-linear-to-l from-orange-500 to-amber-500 px-3 py-1 text-sm font-bold">
-            ★ مميز
-          </span>
-        )}
+        <span className="absolute start-4 top-4 flex items-center gap-1.5 rounded-full bg-linear-to-l from-orange-500 to-amber-500 px-3 py-1 text-sm font-bold">
+          <FaStar /> مميز
+        </span>
       </div>
 
       <div className="flex flex-col p-6 lg:p-10">
@@ -33,7 +34,9 @@ export default function FeaturedCard({ post }) {
           <span className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 font-bold text-orange-500">
             {post.category}
           </span>
-          <span className="text-neutral-500">{post.readTime}</span>
+          <span className="flex items-center gap-1.5 text-neutral-500">
+            <FiClock /> {post.readTime}
+          </span>
         </div>
 
         <h2 className="mb-4 text-2xl font-extrabold transition-colors duration-300 group-hover:text-orange-500 lg:text-3xl">
@@ -57,7 +60,7 @@ export default function FeaturedCard({ post }) {
             </div>
           </div>
           <span className="flex items-center gap-2 font-bold text-orange-500 transition-all duration-300 group-hover:gap-4">
-            اقرأ المقال <span>←</span>
+            اقرأ المقال <FiArrowLeft />
           </span>
         </div>
       </div>
