@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { IoIosArrowBack } from "react-icons/io";
 
 export default function BlogCard({ post, view }) {
   const isGrid = view === "grid";
@@ -67,7 +68,9 @@ export default function BlogCard({ post, view }) {
           </div>
 
           {isGrid ? (
-            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-orange-500/30 bg-orange-500/10 text-xl text-orange-500 transition-colors group-hover:bg-orange-500 group-hover:text-white"></span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-orange-500/30 bg-orange-500/10 text-xl text-orange-500 transition-colors group-hover:bg-orange-500 group-hover:text-white">
+              <IoIosArrowBack />
+            </span>
           ) : (
             <span className="shrink-0 font-bold text-orange-500">
               اقرأ المقال ←
